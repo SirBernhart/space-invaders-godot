@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://3h6vtpjrtit8"]
+
+[ext_resource type="Texture2D" uid="uid://bgag0bs3da867" path="res://Sprites/spritesheet.png" id="1_a0acb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwhxj"]
+atlas = ExtResource("1_a0acb")
+region = Rect2(3, 49, 13, 8)
+
+[node name="PlayerLifeIcon" type="TextureRect" unique_id=1698821531]
+modulate = Color(0.3882353, 0.9764706, 0, 1)
+texture = SubResource("AtlasTexture_fwhxj")
+expand_mode = 2
+stretch_mode = 5

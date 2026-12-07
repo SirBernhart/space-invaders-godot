@@ -8,6 +8,7 @@ extends Node
 
 func _ready() -> void:
 	_setup_new_level()
+	player_lives.setup_lives()
 
 func _setup_new_level() -> void:
 	if is_instance_valid(level_instance):

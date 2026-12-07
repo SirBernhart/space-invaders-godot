@@ -1,16 +1,16 @@
 class_name PlayerLives extends Node
 
-var max_lives: int = 3
+@export var player_lives_view: PlayerLivesView
+@export var max_lives: int = 3
+
 var current_lives : int
 
 signal on_lives_changed (current_amount : int)
 
 
-func _ready() -> void:
-	setup_lives()
-
 func setup_lives() -> void:
 	current_lives = max_lives
+	player_lives_view.setup(max_lives, self)
 
 func decrement_lives() -> int:
 	current_lives -= 1
@@ -20,4 +20,5 @@ func decrement_lives() -> int:
 
 func increment_lives() -> void:
 	current_lives +=1
+	on_lives_changed.emit(current_lives)
 	print("Player gained 1 life! Current: %s" % current_lives)

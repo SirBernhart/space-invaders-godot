@@ -221,6 +221,6 @@ position = Vector2(839, 493.00003)
 [node name="Barrier4" parent="Barriers" unique_id=701160756 instance=ExtResource("8_nngtn")]
 position = Vector2(655, 493)
 
-[connection signal="tree_exited" from="Player" to="." method="_on_player_tree_exited"]
+[connection signal="on_player_death" from="Player" to="." method="_on_player_on_player_death"]
 [connection signal="timeout" from="Aliens/AliensMoveTimer" to="Aliens" method="_on_aliens_move_timer_timeout"]
 [connection signal="timeout" from="Aliens/BonusAlienInstantiator/BonusAlienInstantiaionTimer" to="Aliens/BonusAlienInstantiator" method="_on_bonus_alien_instantiaion_timer_timeout"]

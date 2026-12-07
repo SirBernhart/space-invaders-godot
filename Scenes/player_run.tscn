@@ -2,19 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cwbuc7h608f1e" path="res://Scripts/game_loop.gd" id="1_ll1fk"]
 [ext_resource type="PackedScene" uid="uid://07if7ldg1fuh" path="res://Scenes/level.tscn" id="2_adm8a"]
-[ext_resource type="Texture2D" uid="uid://bgag0bs3da867" path="res://Sprites/spritesheet.png" id="3_td04w"]
 [ext_resource type="Script" uid="uid://cj3uqpq24tmb1" path="res://Scripts/score.gd" id="4_adm8a"]
+[ext_resource type="Script" uid="uid://dhqmn0sh45n6e" path="res://Scripts/player_lives_view.gd" id="4_fwhxj"]
+[ext_resource type="PackedScene" uid="uid://3h6vtpjrtit8" path="res://Scenes/player_life_icon.tscn" id="5_fwhxj"]
 [ext_resource type="Script" uid="uid://bk1w8b4st8hbo" path="res://Scripts/player_lives.gd" id="5_td04w"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fwhxj"]
-atlas = ExtResource("3_td04w")
-region = Rect2(3, 49, 13, 8)
 
 [node name="PlayerRun" type="Node2D" unique_id=1148892818 node_paths=PackedStringArray("score", "player_lives", "level_instance")]
 script = ExtResource("1_ll1fk")
 level_scene = ExtResource("2_adm8a")
 score = NodePath("CanvasLayer/Control/ScoreHBoxContainer/Score")
-player_lives = NodePath("CanvasLayer/Control/PlayerLivesHBoxContainer/PlayerLives")
+player_lives = NodePath("CanvasLayer/Control/PlayerLives/PlayerLives")
 level_instance = NodePath("Level")
 
 [node name="Level" parent="." unique_id=1242142124 instance=ExtResource("2_adm8a")]
@@ -48,37 +45,42 @@ text = "999999999999"
 script = ExtResource("4_adm8a")
 score_label = NodePath("../ScoreValueLabel2")
 
-[node name="PlayerLivesHBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=42581552]
-layout_mode = 0
-offset_left = 758.0
-offset_right = 808.0
+[node name="PlayerLives" type="Control" parent="CanvasLayer/Control" unique_id=223515091]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_right = -360.0
 offset_bottom = 40.0
-theme_override_constants/separation = 15
+grow_horizontal = 0
 
-[node name="LivesTitleLabel" type="Label" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=2130242478]
-layout_mode = 2
+[node name="LivesTitleLabel" type="Label" parent="CanvasLayer/Control/PlayerLives" unique_id=2130242478]
+layout_mode = 1
+offset_right = 46.0
+offset_bottom = 23.0
 text = "LIVES:"
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1065045229]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
-layout_mode = 2
-texture = SubResource("AtlasTexture_fwhxj")
-expand_mode = 2
-stretch_mode = 5
+[node name="PlayerLivesHBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/PlayerLives" unique_id=42581552]
+layout_mode = 1
+offset_left = 59.0
+offset_right = 270.0
+offset_bottom = 40.0
+theme_override_constants/separation = 15
+script = ExtResource("4_fwhxj")
+player_lives_icon_scene = ExtResource("5_fwhxj")
 
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1769524460]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
+[node name="PlayerLifeIcon" parent="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" unique_id=1698821531 instance=ExtResource("5_fwhxj")]
 layout_mode = 2
-texture = SubResource("AtlasTexture_fwhxj")
-expand_mode = 2
-stretch_mode = 5
 
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1748853874]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
+[node name="PlayerLifeIcon2" parent="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" unique_id=534934790 instance=ExtResource("5_fwhxj")]
 layout_mode = 2
-texture = SubResource("AtlasTexture_fwhxj")
-expand_mode = 2
-stretch_mode = 5
 
-[node name="PlayerLives" type="Node" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=378039256]
+[node name="PlayerLifeIcon3" parent="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" unique_id=1970515192 instance=ExtResource("5_fwhxj")]
+layout_mode = 2
+
+[node name="PlayerLives" type="Node" parent="CanvasLayer/Control/PlayerLives" unique_id=378039256 node_paths=PackedStringArray("player_lives_view")]
 script = ExtResource("5_td04w")
+player_lives_view = NodePath("../PlayerLivesHBoxContainer")
+
+[connection signal="on_lives_changed" from="CanvasLayer/Control/PlayerLives/PlayerLives" to="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" method="_on_player_lives_on_lives_changed"]

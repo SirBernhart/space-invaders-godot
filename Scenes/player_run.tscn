@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dsgbyeelgvge6"]
+
+[ext_resource type="Script" uid="uid://cwbuc7h608f1e" path="res://Scripts/game_loop.gd" id="1_ll1fk"]
+[ext_resource type="PackedScene" uid="uid://07if7ldg1fuh" path="res://Scenes/level.tscn" id="2_adm8a"]
+[ext_resource type="Texture2D" uid="uid://bgag0bs3da867" path="res://Sprites/spritesheet.png" id="3_td04w"]
+[ext_resource type="Script" uid="uid://cj3uqpq24tmb1" path="res://Scripts/score.gd" id="4_adm8a"]
+[ext_resource type="Script" uid="uid://bk1w8b4st8hbo" path="res://Scripts/player_lives.gd" id="5_td04w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwhxj"]
+atlas = ExtResource("3_td04w")
+region = Rect2(3, 49, 13, 8)
+
+[node name="PlayerRun" type="Node2D" unique_id=1148892818 node_paths=PackedStringArray("score", "player_lives", "level_instance")]
+script = ExtResource("1_ll1fk")
+level_scene = ExtResource("2_adm8a")
+score = NodePath("CanvasLayer/Control/ScoreHBoxContainer/Score")
+player_lives = NodePath("CanvasLayer/Control/PlayerLivesHBoxContainer/PlayerLives")
+level_instance = NodePath("Level")
+
+[node name="Level" parent="." unique_id=1242142124 instance=ExtResource("2_adm8a")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=494617841]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1621571176]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreHBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=804827160]
+layout_mode = 0
+offset_left = 129.0
+offset_right = 253.0
+offset_bottom = 40.0
+
+[node name="ScoreTitleLabel" type="Label" parent="CanvasLayer/Control/ScoreHBoxContainer" unique_id=1217224299]
+layout_mode = 2
+text = "SCORE: "
+
+[node name="ScoreValueLabel2" type="Label" parent="CanvasLayer/Control/ScoreHBoxContainer" unique_id=512008837]
+modulate = Color(0.3882353, 0.9764706, 0, 1)
+layout_mode = 2
+text = "999999999999"
+
+[node name="Score" type="Node" parent="CanvasLayer/Control/ScoreHBoxContainer" unique_id=301853956 node_paths=PackedStringArray("score_label")]
+script = ExtResource("4_adm8a")
+score_label = NodePath("../ScoreValueLabel2")
+
+[node name="PlayerLivesHBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=42581552]
+layout_mode = 0
+offset_left = 758.0
+offset_right = 808.0
+offset_bottom = 40.0
+theme_override_constants/separation = 15
+
+[node name="LivesTitleLabel" type="Label" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=2130242478]
+layout_mode = 2
+text = "LIVES:"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1065045229]
+modulate = Color(0.3882353, 0.9764706, 0, 1)
+layout_mode = 2
+texture = SubResource("AtlasTexture_fwhxj")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1769524460]
+modulate = Color(0.3882353, 0.9764706, 0, 1)
+layout_mode = 2
+texture = SubResource("AtlasTexture_fwhxj")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=1748853874]
+modulate = Color(0.3882353, 0.9764706, 0, 1)
+layout_mode = 2
+texture = SubResource("AtlasTexture_fwhxj")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="PlayerLives" type="Node" parent="CanvasLayer/Control/PlayerLivesHBoxContainer" unique_id=378039256]
+script = ExtResource("5_td04w")

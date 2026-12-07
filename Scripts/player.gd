@@ -6,6 +6,8 @@ extends Node2D
 
 var can_fire: bool = true
 
+signal on_player_death()
+
 func _ready() -> void:
 	move_speed *= 100
 
@@ -31,4 +33,5 @@ func toggle_can_fire():
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	on_player_death.emit()
 	queue_free()

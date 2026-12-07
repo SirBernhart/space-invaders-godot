@@ -17,8 +17,10 @@ func set_new_instantiation_interval() -> void:
 func _on_bonus_alien_instantiaion_timer_timeout() -> void:
 	var instance : Node2D = bonus_alien_scene.instantiate()
 	add_child(instance)
+	#var should_move_right randi_range(0,1)
+	#var x_move_direction = -1 if  == 0 else 1
+	var starting_x
 	instance.global_position = Vector2(0, global_position.y)
-	var x_move_direction = -1 if randi_range(0,1) == 0 else 1
-	instance.setup(x_move_direction)
+	instance.setup(1)
 
 	set_new_instantiation_interval()

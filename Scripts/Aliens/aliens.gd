@@ -1,4 +1,4 @@
-extends Node2D
+class_name Aliens extends Node2D
 
 @export var starting_alien_move_interval : float
 @export var alien_move_interval_decrement : float
@@ -12,7 +12,7 @@ var current_move_direction : Vector2 = Vector2.RIGHT
 var all_aliens: Array[Node]
 
 signal all_aliens_died()
-
+signal alien_rewarded_score(score:int)
 
 func _ready() -> void:
 	all_aliens = aliens_parent.get_children()
@@ -35,9 +35,9 @@ func _on_aliens_move_timer_timeout() -> void:
 	aliens_parent.position += current_move_direction * alien_move_distance
 	
 func _on_alien_died(score_reward: int, alien_instance:Node2D) -> void:
-	Score.increase_score(score_reward)
-	var alien_index = all_aliens.find(alien_instance)
-	all_aliens.remove_at(alien_index)
+	alien_rewarded_score.emit(score_reward)
+	
+	all_aliens.erase(alien_instance)
 	if all_aliens.is_empty():
 		all_aliens_died.emit()
 		

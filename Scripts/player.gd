@@ -31,5 +31,4 @@ func toggle_can_fire():
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	PlayerLives.decrement_lives()
 	queue_free()

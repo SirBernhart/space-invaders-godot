@@ -1,0 +1,1 @@
+Documenta como se faz as coisas no jogo

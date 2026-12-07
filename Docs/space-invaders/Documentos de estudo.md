@@ -1,0 +1,1 @@
+Guardar alguns conteúdos que são úteis para informar o desenvolvimento do jogo

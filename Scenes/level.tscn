@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://07if7ldg1fuh"]
 
 [ext_resource type="PackedScene" uid="uid://darjgb3fu5rx" path="res://Scenes/player.tscn" id="1_oqgf2"]
+[ext_resource type="Script" uid="uid://c82rq8bqv72tx" path="res://Scripts/level.gd" id="1_qxfql"]
 [ext_resource type="Script" uid="uid://cdo0gnvla68xv" path="res://Scripts/Aliens/aliens.gd" id="2_qxfql"]
 [ext_resource type="PackedScene" uid="uid://dwbio3j1on1si" path="res://Scenes/Alien Scenes/alien_A.tscn" id="3_ha31o"]
 [ext_resource type="PackedScene" uid="uid://d135s61k8kbo0" path="res://Scenes/Alien Scenes/alien_B.tscn" id="4_pa6b8"]
@@ -8,14 +9,10 @@
 [ext_resource type="Script" uid="uid://c27pqqev3rmnc" path="res://Scripts/Aliens/bonus_alien_instantiator.gd" id="6_c7le1"]
 [ext_resource type="PackedScene" uid="uid://dlqtu2ap21llo" path="res://Scenes/Alien Scenes/bonus_alien.tscn" id="7_2klc5"]
 [ext_resource type="PackedScene" uid="uid://bgd2tecc4u6ck" path="res://Scenes/barrier.tscn" id="8_nngtn"]
-[ext_resource type="Script" uid="uid://cwbuc7h608f1e" path="res://Scripts/game_loop_manager.gd" id="9_vofx3"]
-[ext_resource type="Texture2D" uid="uid://bgag0bs3da867" path="res://Sprites/spritesheet.png" id="10_00k4y"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0odrt"]
-atlas = ExtResource("10_00k4y")
-region = Rect2(3, 49, 13, 8)
-
-[node name="Level" type="Node2D" unique_id=1242142124]
+[node name="Level" type="Node2D" unique_id=1242142124 node_paths=PackedStringArray("aliens")]
+script = ExtResource("1_qxfql")
+aliens = NodePath("Aliens")
 
 [node name="Player" parent="." unique_id=411125828 instance=ExtResource("1_oqgf2")]
 modulate = Color(0.3882353, 0.9764706, 0, 1)
@@ -224,66 +221,6 @@ position = Vector2(839, 493.00003)
 [node name="Barrier4" parent="Barriers" unique_id=701160756 instance=ExtResource("8_nngtn")]
 position = Vector2(655, 493)
 
-[node name="GameLoop" type="Node" parent="." unique_id=1157526588 node_paths=PackedStringArray("aliens")]
-script = ExtResource("9_vofx3")
-aliens = NodePath("../Aliens")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2081841533]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1472258643]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=1967341650]
-layout_mode = 0
-offset_left = 129.0
-offset_right = 253.0
-offset_bottom = 40.0
-
-[node name="ScoreLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer" unique_id=812888686]
-layout_mode = 2
-text = "SCORE: "
-
-[node name="ScoreLabel2" type="Label" parent="CanvasLayer/Control/HBoxContainer" unique_id=363903632]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
-layout_mode = 2
-text = "999999999999"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=718129518]
-layout_mode = 0
-offset_left = 758.0
-offset_right = 808.0
-offset_bottom = 40.0
-theme_override_constants/separation = 15
-
-[node name="LivesLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer2" unique_id=1322256637]
-layout_mode = 2
-text = "LIVES:"
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/HBoxContainer2" unique_id=1834627066]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
-layout_mode = 2
-texture = SubResource("AtlasTexture_0odrt")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control/HBoxContainer2" unique_id=1641163847]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
-layout_mode = 2
-texture = SubResource("AtlasTexture_0odrt")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Control/HBoxContainer2" unique_id=1356243953]
-modulate = Color(0.3882353, 0.9764706, 0, 1)
-layout_mode = 2
-texture = SubResource("AtlasTexture_0odrt")
-expand_mode = 2
-stretch_mode = 5
-
+[connection signal="tree_exited" from="Player" to="." method="_on_player_tree_exited"]
 [connection signal="timeout" from="Aliens/AliensMoveTimer" to="Aliens" method="_on_aliens_move_timer_timeout"]
 [connection signal="timeout" from="Aliens/BonusAlienInstantiator/BonusAlienInstantiaionTimer" to="Aliens/BonusAlienInstantiator" method="_on_bonus_alien_instantiaion_timer_timeout"]

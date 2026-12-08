@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dvqcotqf5d3k"]
 
-[ext_resource type="PackedScene" uid="uid://dsgbyeelgvge6" path="res://Scenes/player_run.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cgdf1hly31i4q" path="res://Scripts/main_scene_manager.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cxdhrl0p4j3ei" path="res://Scenes/Screens/main_menu.tscn" id="2_bo1nx"]
 
 [node name="Main" type="Node2D" unique_id=93409524]
+script = ExtResource("1_bo1nx")
 
-[node name="PlayerRun" parent="." unique_id=1148892818 instance=ExtResource("1_jjgbg")]
+[node name="MainMenuCanvasLayer" parent="." unique_id=499493125 instance=ExtResource("2_bo1nx")]

@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://d135s61k8kbo0"]
 
 [ext_resource type="PackedScene" uid="uid://c711wswn6xq1j" path="res://Scenes/Alien Scenes/alien_base.tscn" id="1_37nph"]
+[ext_resource type="Script" uid="uid://b71t81kn5wj58" path="res://Scripts/Aliens/alien.gd" id="2_531my"]
 
 [node name="AlienB" unique_id=790257735 instance=ExtResource("1_37nph")]
 score_reward = 20
+
+[node name="Sprite2D" parent="." index="0" unique_id=526128683]
+region_rect = Rect2(22, 1, 11, 8)
+script = ExtResource("2_531my")

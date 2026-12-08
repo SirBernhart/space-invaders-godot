@@ -5,7 +5,9 @@ extends Node
 @export var score : Score
 @export var player_lives : PlayerLives
 @export var level_instance : Level
+@export var main_menu_scene: PackedScene
 
+signal on_scene_change_requested(new_scene: PackedScene)
 
 func _ready() -> void:
 	setup_new_run()
@@ -42,3 +44,6 @@ func _handle_on_score_increase_request(score_increase: int) -> void:
 func _on_play_again_button_pressed() -> void:
 	game_over_screen.visible = false
 	setup_new_run()
+
+func _on_main_menu_button_pressed() -> void:
+	on_scene_change_requested.emit(main_menu_scene)

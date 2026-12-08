@@ -7,10 +7,11 @@ var player_life_icons: Array[Node]
 
 
 func setup(lives_count: int, player_lives: PlayerLives) -> void:
+	player_life_icons.clear()
 	var life_icons = get_children()
 	for icon in life_icons:
 		icon.queue_free()
-		
+	
 	_update_lives_icons(lives_count)
 
 func _on_player_lives_on_lives_changed(current_amount: int) -> void:

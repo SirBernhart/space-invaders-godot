@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cwbuc7h608f1e" path="res://Scripts/game_loop.gd" id="1_ll1fk"]
 [ext_resource type="PackedScene" uid="uid://07if7ldg1fuh" path="res://Scenes/level.tscn" id="2_adm8a"]
+[ext_resource type="PackedScene" uid="uid://cxdhrl0p4j3ei" path="res://Scenes/Screens/main_menu.tscn" id="3_qvry8"]
 [ext_resource type="Script" uid="uid://cj3uqpq24tmb1" path="res://Scripts/score.gd" id="4_adm8a"]
 [ext_resource type="Script" uid="uid://dhqmn0sh45n6e" path="res://Scripts/player_lives_view.gd" id="4_fwhxj"]
 [ext_resource type="PackedScene" uid="uid://3h6vtpjrtit8" path="res://Scenes/player_life_icon.tscn" id="5_fwhxj"]
@@ -17,6 +18,7 @@ game_over_screen = NodePath("CanvasLayer/Control/GameOverScreen")
 score = NodePath("CanvasLayer/Control/ScoreHBoxContainer/Score")
 player_lives = NodePath("CanvasLayer/Control/PlayerLives/PlayerLives")
 level_instance = NodePath("Level")
+main_menu_scene = ExtResource("3_qvry8")
 
 [node name="Level" parent="." unique_id=1242142124 instance=ExtResource("2_adm8a")]
 
@@ -119,7 +121,12 @@ vertical_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=2109998412]
 layout_mode = 2
-text = "Play again?"
+text = "PLAY AGAIN"
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=428566207]
+layout_mode = 2
+text = "Main menu"
 
 [connection signal="on_lives_changed" from="CanvasLayer/Control/PlayerLives/PlayerLives" to="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" method="_on_player_lives_on_lives_changed"]
 [connection signal="pressed" from="CanvasLayer/Control/GameOverScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/GameOverScreen/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

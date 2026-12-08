@@ -1,14 +1,14 @@
 extends Node
 
 @export var level_scene : PackedScene
+@export var game_over_screen: Control
 @export var score : Score
 @export var player_lives : PlayerLives
 @export var level_instance : Level
 
 
 func _ready() -> void:
-	_setup_new_level()
-	player_lives.setup_lives()
+	setup_new_run()
 
 func _setup_new_level() -> void:
 	if is_instance_valid(level_instance):
@@ -21,19 +21,24 @@ func _setup_new_level() -> void:
 
 
 func _handle_on_level_over(player_won: bool) -> void:
-	if !player_won :
+	if player_won :
+		player_lives.increment_lives()
+	else:
 		var remaining_lives: int = player_lives.decrement_lives()
 		if remaining_lives <= 0:
-			# TODO: Implement correct game over flow (show screens)
-			print("GAME OVER! Resetting...")
-			player_lives.setup_lives()
-			score.reset_score()
-	else:
-		print("VICTORY! Going to next level...")
-		player_lives.increment_lives()
+			game_over_screen.visible = true
+			return
 			
 	_setup_new_level()
-	
 
-func _handle_on_score_increase_request(score_increase: bool) -> void:
+func setup_new_run():
+	player_lives.setup_lives()
+	score.reset_score()
+	_setup_new_level()
+
+func _handle_on_score_increase_request(score_increase: int) -> void:
 	score.increase_score(score_increase)
+
+func _on_play_again_button_pressed() -> void:
+	game_over_screen.visible = false
+	setup_new_run()

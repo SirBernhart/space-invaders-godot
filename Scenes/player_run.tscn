@@ -7,9 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://3h6vtpjrtit8" path="res://Scenes/player_life_icon.tscn" id="5_fwhxj"]
 [ext_resource type="Script" uid="uid://bk1w8b4st8hbo" path="res://Scripts/player_lives.gd" id="5_td04w"]
 
-[node name="PlayerRun" type="Node2D" unique_id=1148892818 node_paths=PackedStringArray("score", "player_lives", "level_instance")]
+[sub_resource type="LabelSettings" id="LabelSettings_fwhxj"]
+font_size = 45
+
+[node name="PlayerRun" type="Node2D" unique_id=1148892818 node_paths=PackedStringArray("game_over_screen", "score", "player_lives", "level_instance")]
 script = ExtResource("1_ll1fk")
 level_scene = ExtResource("2_adm8a")
+game_over_screen = NodePath("CanvasLayer/Control/GameOverScreen")
 score = NodePath("CanvasLayer/Control/ScoreHBoxContainer/Score")
 player_lives = NodePath("CanvasLayer/Control/PlayerLives/PlayerLives")
 level_instance = NodePath("Level")
@@ -83,4 +87,39 @@ layout_mode = 2
 script = ExtResource("5_td04w")
 player_lives_view = NodePath("../PlayerLivesHBoxContainer")
 
+[node name="GameOverScreen" type="Control" parent="CanvasLayer/Control" unique_id=508577347]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/GameOverScreen" unique_id=379221467]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=1064167638]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_fwhxj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=2109998412]
+layout_mode = 2
+text = "Play again?"
+
 [connection signal="on_lives_changed" from="CanvasLayer/Control/PlayerLives/PlayerLives" to="CanvasLayer/Control/PlayerLives/PlayerLivesHBoxContainer" method="_on_player_lives_on_lives_changed"]
+[connection signal="pressed" from="CanvasLayer/Control/GameOverScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]

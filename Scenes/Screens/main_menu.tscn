@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cxdhrl0p4j3ei"]
+
+[ext_resource type="Script" uid="uid://dql8nb3tq7wwp" path="res://Scripts/main_menu.gd" id="1_2yntn"]
+[ext_resource type="Texture2D" uid="uid://bgag0bs3da867" path="res://Sprites/spritesheet.png" id="1_28flt"]
+[ext_resource type="PackedScene" uid="uid://dsgbyeelgvge6" path="res://Scenes/player_run.tscn" id="2_87iyl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0odrt"]
+line_spacing = 0.0
+font_size = 110
+
+[sub_resource type="LabelSettings" id="LabelSettings_7imxh"]
+font_size = 68
+font_color = Color(0.3882353, 0.9764706, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7imxh"]
+atlas = ExtResource("1_28flt")
+region = Rect2(39, 1, 12, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gbba"]
+atlas = ExtResource("1_28flt")
+region = Rect2(22, 1, 11, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo1nx"]
+atlas = ExtResource("1_28flt")
+region = Rect2(5, 1, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjvhh"]
+atlas = ExtResource("1_28flt")
+region = Rect2(1, 40, 16, 7)
+
+[node name="MainMenuCanvasLayer" type="CanvasLayer" unique_id=499493125]
+script = ExtResource("1_2yntn")
+player_run_scene = ExtResource("2_87iyl")
+
+[node name="MainMenuControl" type="Control" parent="." unique_id=117525984]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuControl" unique_id=1463688254]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -203.5
+offset_top = -204.0
+offset_right = 203.5
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleVBoxContainer" type="Control" parent="MainMenuControl/VBoxContainer" unique_id=2012653766]
+custom_minimum_size = Vector2(0, 220.795)
+layout_mode = 2
+
+[node name="TitleSpaceLabel" type="Label" parent="MainMenuControl/VBoxContainer/TitleVBoxContainer" unique_id=6817809]
+layout_mode = 0
+offset_left = 13.0
+offset_top = -8.0
+offset_right = 420.0
+offset_bottom = 136.0
+text = "SPACE "
+label_settings = SubResource("LabelSettings_0odrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleInvadersLabel" type="Label" parent="MainMenuControl/VBoxContainer/TitleVBoxContainer" unique_id=1670951064]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 92.5
+offset_right = 407.5
+offset_bottom = 185.5
+scale = Vector2(1, 1.0055289)
+text = "INVADERS"
+label_settings = SubResource("LabelSettings_7imxh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AliensList" type="VBoxContainer" parent="MainMenuControl/VBoxContainer" unique_id=255471772]
+custom_maximum_size = Vector2(148.175, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Alien1ScoreElement" type="HBoxContainer" parent="MainMenuControl/VBoxContainer/AliensList" unique_id=193586380]
+layout_mode = 2
+
+[node name="Alien1ScoreTextureRect" type="TextureRect" parent="MainMenuControl/VBoxContainer/AliensList/Alien1ScoreElement" unique_id=1107142345]
+custom_minimum_size = Vector2(30.28, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_7imxh")
+stretch_mode = 4
+
+[node name="Alien1ScoreLabel" type="Label" parent="MainMenuControl/VBoxContainer/AliensList/Alien1ScoreElement" unique_id=126997365]
+layout_mode = 2
+text = "= 10 PTS"
+
+[node name="Alien2ScoreElement" type="HBoxContainer" parent="MainMenuControl/VBoxContainer/AliensList" unique_id=805526645]
+layout_mode = 2
+
+[node name="Alien2ScoreTextureRect" type="TextureRect" parent="MainMenuControl/VBoxContainer/AliensList/Alien2ScoreElement" unique_id=2031111374]
+custom_minimum_size = Vector2(30.28, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_8gbba")
+stretch_mode = 4
+
+[node name="Alien2ScoreLabel" type="Label" parent="MainMenuControl/VBoxContainer/AliensList/Alien2ScoreElement" unique_id=283000871]
+layout_mode = 2
+text = "= 10 PTS"
+
+[node name="AlienShooterScoreElement" type="HBoxContainer" parent="MainMenuControl/VBoxContainer/AliensList" unique_id=529887237]
+layout_mode = 2
+
+[node name="AlienShooterScoreTextureRect" type="TextureRect" parent="MainMenuControl/VBoxContainer/AliensList/AlienShooterScoreElement" unique_id=1007338582]
+custom_minimum_size = Vector2(30.28, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_bo1nx")
+stretch_mode = 4
+
+[node name="AlienShooterScoreLabel" type="Label" parent="MainMenuControl/VBoxContainer/AliensList/AlienShooterScoreElement" unique_id=318043662]
+layout_mode = 2
+text = "= 10 PTS"
+
+[node name="BonusAlienScoreElement" type="HBoxContainer" parent="MainMenuControl/VBoxContainer/AliensList" unique_id=530245490]
+layout_mode = 2
+
+[node name="BonusAlienScoreTextureRect" type="TextureRect" parent="MainMenuControl/VBoxContainer/AliensList/BonusAlienScoreElement" unique_id=210698907]
+custom_minimum_size = Vector2(30.28, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_jjvhh")
+stretch_mode = 4
+
+[node name="BonusAlienScoreLabel" type="Label" parent="MainMenuControl/VBoxContainer/AliensList/BonusAlienScoreElement" unique_id=1609515754]
+layout_mode = 2
+text = "= 10 PTS"
+
+[node name="PlayButton" type="Button" parent="MainMenuControl/VBoxContainer" unique_id=1245845782]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+text = "PLAY SPACE INVADERS"
+
+[connection signal="pressed" from="MainMenuControl/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

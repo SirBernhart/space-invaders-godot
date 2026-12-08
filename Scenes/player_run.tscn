@@ -123,7 +123,7 @@ vertical_alignment = 1
 layout_mode = 2
 text = "PLAY AGAIN"
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=1765146535]
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/Control/GameOverScreen/VBoxContainer" unique_id=428566207]
 layout_mode = 2
 text = "Main menu"
 
